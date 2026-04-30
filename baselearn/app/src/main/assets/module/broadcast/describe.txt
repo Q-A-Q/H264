@@ -1,0 +1,114 @@
+--介绍--
+全局监听器
+
+--作用--
+监听 / 接收 应用 App 发出的广播消息，并 做出响应
+
+--实现原理--
+观察者模式：基于消息的发布 / 订阅事件模型
+    1. 消息订阅者（广播接收者）
+    2. 消息发布者（广播发布者）
+    3. 消息中心（AMS，即Activity Manager Service）
+
+--角色--
+    --广播接收者：
+    步骤1：继承BroadcastReceiver
+    步骤2：复写onReceiver方法
+    步骤3：manifest中注册
+
+    --广播发送者：
+    静态注册广播,动态注册广播，本地广播
+
+
+--广播发送者--静态注册广播：
+
+        步骤1：静态注册-manifest注册广播
+              定义action，设置exported
+
+        步骤2：发送-sendBroadcast
+
+     --demo：
+        步骤1
+                <receiver android:name=".module.broadcast.NorBroadcastReceiver"
+                    android:exported="true">
+                    <intent-filter>
+                        <action android:name="send_nor_broadcastReceiver"/>
+                    </intent-filter>
+                </receiver>
+
+        步骤2
+        sendBroadcast(Intent().apply{
+            action="send_nor_broadcastReceiver"
+            setPackage(packageName)
+            putExtra("type", "正常的广播")
+        })
+
+--广播发送者--动态注册的广播：
+
+          步骤1：动态注册onResume注册
+                1、实例接收对象
+                2、设置接收action
+                3、动态注册：registerReceiver
+
+          步骤2：发送-sendBroadcast
+
+     --demo
+        步骤1：
+            a、实例化Broadcast子类&设置intent-filter
+            val broadCast=RegisterBroadcastReceiver()
+            val intentFilter=IntentFilter()
+
+            b、设置action类型
+            intentFilter.addAction="send_register_broadcastReceiver"
+
+            c、动态注册
+            registerReceiver(broadcast,intentFilter)
+
+            d、动态销毁
+            unRegisterReceiver(broadCast)
+
+        步骤2
+                 sendBroadcast(Intent().apply {
+                        action = "send_register_broadcastReceiver"
+                        putExtra("type", "动态注册的广播")
+                    })
+
+--广播发送者--本地的广播：
+
+          步骤1：动态注册onResume注册
+                1、实例接收对象
+                2、设置接收action
+
+
+          步骤2：实例化LocalBroadcastManager
+
+          步骤3：localManager注册广播
+
+          步骤4：localManager发送广播
+
+     --demo
+             步骤1：
+                    a、实例化Broadcast子类&设置intent-filter
+                    val broadCast=LocalBroadcastReceiver()
+                    val intentFilter=IntentFilter()
+
+                    b、设置action类型
+                    intentFilter.addAction="send_register_broadcastReceiver"
+
+              步骤2：
+                    val localManager=LocalBroadcastReceiver.getInstance(this)
+
+              步骤3：
+                    localManager.registerReceiver(broadCast,intentFilter)
+
+              步骤4：
+                          localManager.sendBroadcast(Intent().apply {
+                              action = "send_local_broadcastReceiver"
+                              putExtra("type", "本地的广播")
+                          })
+
+
+
+
+
+

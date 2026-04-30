@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/java_stream_show_describe_ll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/java_stream_show_describe_bt"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:textColor="@color/white"
+                android:background="@color/design_default_color_primary"
+                android:padding="5dp"
+                android:text="base" />
+
+            <TextView
+                android:id="@+id/java_stream_byte_base_stream_bt"
+                android:layout_width="wrap_content"
+                android:textColor="@color/white"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:background="@color/design_default_color_primary"
+                android:padding="5dp"
+                android:text="byteBase" />
+
+            <TextView
+                android:id="@+id/java_stream_char_base_stream_bt"
+                android:layout_width="wrap_content"
+                android:textColor="@color/white"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:background="@color/design_default_color_primary"
+                android:padding="5dp"
+                android:text="charBase" />
+
+            <TextView
+                android:id="@+id/java_stream_deal_stream_bt"
+                android:layout_width="wrap_content"
+                android:textColor="@color/white"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:background="@color/design_default_color_primary"
+                android:padding="5dp"
+                android:text="deal" />
+
+            <TextView
+                android:id="@+id/java_stream_other_stream_bt"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:textColor="@color/white"
+                android:layout_margin="5dp"
+                android:background="@color/design_default_color_primary"
+                android:padding="5dp"
+                android:text="other" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/java_stream_show_describe_ll"
+        app:layout_constraintTop_toBottomOf="@id/java_stream_title_tv">
+
+        <TextView
+            android:id="@+id/java_stream_describe_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/java_stream_title_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="流"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">baselearn</string>
+    <string name="java_stream_base_describe">一、基础知识\n\n
+1、数据的存储形式（2种）：\n
+ * ”二进制“文件形式存储（图片、视频、音频、exe）\n
+ * ”字符“的形式储存（文本）\n
+2、读写方式\n
+ * 二进制文件 -> 字节流\n
+ * 文本 -> 字符流\n
+3、读写步骤\n
+ *            (1).首先建立通道。\n
+ *            (2).然后建立数据存储空间。\n
+ *            (3).然后开始读写数据。\n
+ *            (4).关闭流。\n
+
+4、输入流，输出流\n
+ * 输入流：读取到内存。数据源包括外界(键盘、文件、网络…)，即是将数据源读入到程序的通信通道。\n
+ * 输出流：内存写到设备。将程序中的数据输出到外界（显示器、打印机、文件、网络…）的通信通道。\n
+
+5、分类\n
+ * 字节流：InputStream，OutputStream\n
+ * 字符流：Reader,Writer\n
+ * 注释\n
+ * 字节流：处理字节byte，以字节为输入输出的基本单位I/O类\n
+ * 字节流包装类：包装字节流对象\n
+ * 字符流：处理字符，以字符为输入输出的基本单位I/Ol类\n
+ * 字符流包装类：包装字符流对象\n
+ * 节点流：节点流的的构造参数是物理IO节点，比如public FileInputStream(File file)\n
+ * 处理流(包装类)：处理流的构造参数是已经存在的流(装饰设计模式)，比如public BufferedOutputStream(OutputStream out)</string>
+
+    <string name="java_stream_byte_base_describe">
+
+
+ </string>
+    <string name="java_stream_char_base_describe"></string>
+    <string name="java_stream_deal_describe"></string>
+    <string name="java_stream_other_describe"></string>
+</resources>

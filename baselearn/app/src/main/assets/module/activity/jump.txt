@@ -1,0 +1,135 @@
+--意图--
+隐式意图:
+    指定特殊的动作和数据：action,category,data，系统需要查询匹配的activity，效率低。
+    1.跳转页面activity -代码设置：
+        val intent=Intent()
+        intent.apply{
+        action="lucas.demo.jump"
+        data=Uri.parse("lucas://hello")
+        addCategory("xxxxx")
+        }
+        starActivity(intent)
+     2.接受页面activity-manifest设置
+        <activity android:name="xxx.jumpActivity">
+            <action android:name="lucas.demo.jump"/>
+            <data android:scheme="lucas"/>
+            <category android:name="xxxxx"/>
+        </activity>
+
+显示意图：
+    显式意图指定要开启的具体是哪个activity，指定类名，包名， 效率高。
+    starActivity(Intent(this@xxActivity,JumpActivity::java.class))
+
+
+--页面之间的传值方式--
+
+①意图传值Intent
+       使用场景：简单的数据类型传递。
+       传值页面
+        1.intent.putExtra(key,value):key一般是String,值为 java八大基本数据类型及对应的数组,String及对应的数组, Serializable 及对应的数组等
+        2.intent.putExtras(bundle);
+        3.intent.data : 传递的是Uri.parse()
+
+
+       接收页面(目标文件):
+        1.intent.getXXXExtra(key)获取值
+        2.bundle=intent.getExtras()
+        3.bundle=intent.getExtra(key)
+
+
+
+②Application全局传值
+  使用场景：
+
+   1.自定义一个类MyApp继承Application 并重写它的onCreate()方法,将需要传递的值以成员变量的方式定义在MyApp 类中并提供getter和setter函数
+
+   2.在功能清单文件中指定自定义的全局应用程序application节点中指定android:name=".MyApp"
+
+   3.在MainActivity 中得到自定义的Appllication类型的子类对象MyApp类型的对象
+
+        MyApp myApp=(MyApp)this.getApplication();
+        myApp.setName("xxx”);eeeeeeeeeesw
+        myApp.setAge(20)
+        myApp.setDog(dog);
+
+   4.在详情Activity 中得到全局应用程序对象
+
+        MyApp myApp=(MyApp)this.getApplication();
+
+        xxx=myApp.getName()
+        age=myApp.getAge()
+        dog=myApp.getDog()
+
+③StarActivityForResult
+     1.使用startActivityForResult(intent,requestCode(大于等于0))方法激活目标Activity
+     2.在目标Activity 中调用setResult(resultCode,intent) 设置回传到源Activity 的结果码和意图对象
+     3.在源Activity 中重写onActivityResult(requestCode,resultCode,intent)方法得到目标Activity 回传的数据
+
+④自定义类型对象实现Serializable
+  使用原因：在Intent之间,基本的数据类型直接进行相关传递即可,但是一旦数据类型比较复杂的时候,就需要进行序列化操作了.
+   serialVersionUID：看它是否和当前类的 serialVersionUID 一致，如果一致就说明序列化时类的版本和当前类的版本是相同的，这个时候可以成功反序列化
+基本使用：在需要传递的类中继承serializable，并且声明一个serialVersionUID（在序列化和反序列化的时候，会使用他做比较）
+   a.静态变量和 transient 是不参与反序列化的
+
+
+SingleInstance的方式启动的Activity来说，调用startActivityForResult()系统
+直接返回Activity.RESULT_CANCELED而不会再去等待返回
+
+屏幕切换
+
+
+a.动态设置屏幕方向
+//获取屏幕的方向 ,数值1表示竖屏，数值2表示横屏 int screenNum = getResources().getConfiguration().orientation;
+（一）设置屏幕横屏代码
+setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+
+（二）设置屏幕竖屏的代码
+setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+
+b.静态设置屏幕方向
+在AndroidManifest.xml中设置
+代码：
+
+<activity android:name="MyActivity"
+                  android:configChanges="orientation|keyboardHidden|screenSize"
+                  android:screenOrientation="portrait"
+                  android:label="@string/app_name">
+
+
+
+configChanges属性
+设置configChanges这个值就可以避免Activity生命周期被回调，下面是这个值的详细说明（设置了这些，有些系统方法就不会被回调了）：
+
+android:configChanges="orientation|keyboardHidden|screenSize"
+
+
+configChanges属性可以设置多个值，中间使用竖线分割；
+1. orientation 屏幕在纵向和横向间旋转
+2.keyboardHidden 键盘显示或隐藏
+3.screenSize 屏幕大小改变了
+4.fontScale 用户变更了首选的字体大小
+5.locale 用户选择了不同的语言设定
+6.keyboard 键盘类型变更，例如手机从12键盘切换到全键盘
+7.touchscreen或navigation 键盘或导航方式变化，一般不会发生这样的事件
+
+前提是AndroidMainfest.xml中已经定义了：
+android:configChanges=“orientation"，onConfigurationChanged方法就会被回调
+
+
+screenOrientation有如下选项：
+1.unspecified 默认值，由系统判断状态自动切换
+2.landscape 横屏
+3. portrait 竖屏
+4.user 用户当前设置的orientation值
+5. behind 下一个要显示的Activity的orientation值
+6. sensor 使用传感器 传感器的方向
+7. nosensor 不使用传感器 基本等同于unspecified
+---------------------
+
+（三）生命周期的知识
+1、不设置Activity的Android:configChanges时，切屏会重新调用各个生命周期，切横屏时会执行一次，切竖屏时会执行两次
+2、设置Activity的android:configChanges=”orientation”时，切屏还是会重新调用各个生命周期，切横、竖屏时只会执行一次，会执行onConfigurationChanged方法。
+3、设置Activity的android:configChanges=”orientation|keyboardHidden|screenSize”时，切屏不会重新调用各个生命周期，只会执行onConfigurationChanged方法。
+
+
+SingleTop调用startActivityForResult()启动自己系统直接创建一个新的activity，和stander模式一样

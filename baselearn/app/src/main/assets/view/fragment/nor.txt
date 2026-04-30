@@ -1,0 +1,33 @@
+--使用步骤--
+
+        步骤1：定义fragment布局，使用控件frameLayout
+        步骤2：通过fragmentManager把fragment实例添加/替换到容器里
+
+--demo--
+        步骤1:
+                <FrameLayout
+                    android:id="@+id/fragment_nor_container_fl"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintBottom_toTopOf="@id/fragment_nor_bottom_title_tv"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/fragment_btn_one"/>
+
+        步骤2：
+            ①获得supportFragmentManager对象
+            ②开始事务beginTransaction
+            ③调用replace或者add加载fragment对象
+            ④commit提交事务
+                supportFragmentManager.beginTransaction().replace(R.id.fragment_nor_container_fl, StaticFragmentOne()).commit()
+
+
+        如何添加一个Fragment事务到回退栈：
+        FragmentTransaction.addToBackStack(String)
+
+
+--异常--
+
+java.lang.IllegalStateException: commit already called
+出现commit already called这个异常的原因是：同一个FragmentTransaction只能commit一次（调用commit方法），可在它的实现类 BackStackRecord中找到以下代码，每一个BackStackRecord对象都会维护一个布尔变量（mCommitted），当commit后赋值这个变量为true，下次再commit时会检查这个变量，如果是true，则抛出以上异常
+

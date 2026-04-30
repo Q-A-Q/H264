@@ -1,0 +1,72 @@
+--介绍--
+常用控件
+
+--作用--
+对不同的场景实例化不同的布局统一管理
+
+--基本使用--
+1、适配器adapter 2、使用：适配器对象+manager 3、布局：rv的view+item 4、点击事件的传递
+
+--适配器--
+①.4个基本方法：创建，绑定，分类，数量
+
+    创建：onCreateViewHolder
+        作用：根据条件（type）new出对应的viewholder返回，给适配器；这里可以存在多个不同的viewHolder；是可以复用的
+        坑点：要使用LayoutInflater.from(context).inflater(layoutId,root,boolen),否则item依附不到父布局，导致显示都是包裹
+
+    绑定：onBindViewHolder
+        作用：拿到viewholder的实例，做数据的填充，或者绑定点击事件等等；
+        时机：快要出现在屏幕上的时候
+
+    分类：getViewType
+        作用：提供position，可以根据不同的position返回不同的type，最后在onCreateViewHolder中使用
+
+    数量：getItemSize
+        作用：作用告诉控件，有多少个size
+
+②.内部类ViewHolder：初始化item内的控件
+    继承ViewHolder，拿到布局实例，对控件进行实例化
+
+
+--使用--
+    步骤1.设置适配器
+        recycler.adapter=MyAdapter(this,list)
+
+    步骤2.设置manager
+        recycler.layoutManager=LinearLayout(this)
+
+            LinerlayoutManger:列表样式布局，设置横向和纵向
+            GridlayoutManager: 网格样式的布局，也可以横向纵向
+            StaggeredGridLayoutManager：瀑布样式的布局
+
+    步骤3.设置点击事件
+            适配器内部定义接口，外部拿到实例设置点击监听
+            1、设置接口
+            interface ItemOnClickListener {
+                fun onItemClick(text: String, position: Int) {
+                }
+            }
+            2、适配器暴露接口
+            fun setOnItemClickListener(listener: ItemOnClickListener) {
+                this.listener = listener
+            }
+            3、拿到适配器实例设置监听对象
+            this.setOnItemClickListener(object : MyRvAdapter.ItemOnClickListener {
+                override fun onItemClick(text: String, position: Int) {
+                    super.onItemClick(text, position)
+                    Log.i(TAG, "text:$text,position:$position")
+                }
+            })
+
+            4、item点击的时候传入需要的参数
+            holder.textView?.setOnClickListener {
+                listener?.onItemClick(list[position], position)
+            }
+
+
+
+
+
+
+
+

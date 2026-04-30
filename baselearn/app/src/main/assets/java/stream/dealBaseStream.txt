@@ -1,0 +1,124 @@
+三、数据处理
+1、dataInputStream/dataOutputStream ：基本数据处理流
+    读取，写入java的基本数据类型
+* datainputStream
+    * 构造方法
+public DataInputStream(InputStream in)
+
+    * 重要方法
+public final boolean readBoolean()
+public final byte readByte()
+public final char readChar() 
+public final int readInt()
+public final float readFloat()
+public final double readDouble()
+
+    * 使用
+        File dir = Environment.getExternalStorageDirectory();
+        File dst = new File(dir, "dst4.txt");
+
+
+        FileInputStream fis = new FileInputStream(dst);
+        DataInputStream dis = new DataInputStream(fis);
+        boolean b = dis.readBoolean();
+        int i = dis.readInt();
+        Log.d("xl", "" + b + i);
+        dis.close();
+
+
+
+* dataoutputStream
+    * 构造方法
+public DataOutputStream(OutputStream out)
+
+    * 重要方法
+public final void writeBoolean(boolean v)
+public final void writeByte(int v)
+public final void writeShort(int v)
+public final void writeChar(int v)
+public final void writeInt(int v) 
+public final void writeLong(long v)
+public final void writeFloat(float v)
+public final void writeDouble(double v)
+public final void writeBytes(String s)
+public final void writeChars(String s)
+
+    * 使用
+        File dir = Environment.getExternalStorageDirectory();
+        File dst = new File(dir, "dst4.txt");
+
+
+        FileOutputStream fos = new FileOutputStream(dst);
+        DataOutputStream dos = new DataOutputStream(fos);
+        dos.writeBoolean(true);
+        dos.writeInt(1);
+        dos.close();
+
+        应用
+1.可用于装饰其他流，方便输入你想输入的内容
+//HttpUrlConnection中post方式输入参数
+urlConnection.setRequestMethod("POST");
+DataOutputStream dataOutputStream = new DataOutputStream(urlConnection.getOutputStream());
+dataOutputStream.writeBytes("username=admin&password=123456");
+
+    2、ObjectInputstream/ObjectOutputStream  ：对象存储流
+    可以进行序列化/反序列化，将一个对象写出，或者将一个序列化的对象读入。
+*     ObjectInputStream
+    * 构造方法
+public ObjectInputStream(InputStream in)
+
+    * 重要方法
+public final Object readObject()
+
+    * 使用
+public class Person implements Serializable {
+    private String name;
+    private String age;
+
+
+    public Person(String name, String age) {
+        this.name = name;
+        this.age = age;
+    }
+    ...
+}
+
+        File dir = Environment.getExternalStorageDirectory();
+        File dst = new File(dir, "dst4.txt");
+        
+        FileInputStream fis = new FileInputStream(dst);
+        ObjectInputStream ois = new ObjectInputStream(fis);
+        Person person = (Person) ois.readObject();//Person一定要实现Serializable接口才可序列化
+        Log.d("xl", person.toString());
+        ois.close();
+
+
+*     ObjectOutputStream
+    * 构造方法
+public ObjectOutputStream(OutputStream out)
+
+    * 重要方法
+public final void writeObject(Object obj)
+
+    * 使用
+public class Person implements Serializable {
+    private String name;
+    private String age;
+
+
+    public Person(String name, String age) {
+        this.name = name;
+        this.age = age;
+    }
+    ...
+}
+
+        File dir = Environment.getExternalStorageDirectory();
+        File dst = new File(dir, "dst4.txt");
+
+
+        FileOutputStream fos = new FileOutputStream(dst);
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        Person p = new Person("a", "1"); //Person一定要实现Serializable接口才可序列化
+        oos.writeObject(p);
+        oos.close();

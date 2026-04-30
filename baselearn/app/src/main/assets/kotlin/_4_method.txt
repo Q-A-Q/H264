@@ -1,0 +1,171 @@
+****函数进阶****
+
+
+--高阶函数--
+    函数的参数or返回值有函数表达式
+        a、例子
+            fun needsFunction(block:()->Unit){
+                block()//  block.invoke
+            }
+        b、常见的高阶函数
+            forEach，map
+
+
+--比较有用的高阶函数--
+
+1、let ：返回值 = 最后一行 / return的表达式
+
+        作用1：使用it替代object对象去访问其公有的属性 & 方法
+    object.let{
+       it.todo()
+    }
+
+        作用2：判断object为null的操作
+    object?.let{//表示object不为null的条件下，才会去执行let函数体
+       it.todo()
+    }
+
+
+2、also 返回值 = 传入的对象的本身
+    类似let函数可以判空，但区别在于返回值：
+
+    // also函数
+    var result = mVar？.also {
+                   it.function1()
+                   it.function2()
+                   999
+    }
+    // 最终结果 = 返回一个mVar对象给变量result
+
+3、with  返回值 = 最后一行 / return的表达式
+    调用同一个对象的多个方法 / 属性时，可以省去对象名重复，直接调用方法名 / 属性即可
+
+    // 此处要调用people的name 和 age属性
+    val people = People("carson", 25)
+    with(people) {
+    println("my name is $name, I am $age years old")
+    }
+
+4、run  返回值 = 最后一行 / return的表达式
+    结合了let、with两个函数的作用，即：
+        1. 调用同一个对象的多个方法 / 属性时，可以省去对象名重复，直接调用方法名 / 属性即可
+        2. 定义一个变量在特定作用域内
+        3. 统一做判空处理
+    // 此处要调用people的name 和 age属性，且要判空
+    val people = People("carson", 25)
+    people?.run{
+        println("my name is $name, I am $age years old")
+    }
+
+
+ 5、apply
+    与run函数类似，但区别在于返回值：
+        * run函数返回最后一行的值 / 表达式
+        * apply函数返回传入的对象的本身
+
+    // run函数
+    val people = People("carson", 25)
+    val result = people?.run{
+        println("my name is $name, I am $age years old")
+        999
+    }
+    // 最终结果 = 返回999给变量result
+
+
+    // apply函数
+    val people = People("carson", 25)
+    val result = people?.apply{
+        println("my name is $name, I am $age years old")
+        999
+    }
+    // 最终结果 = 返回一个people对象给变量result
+
+
+    str?.let {
+        // 非空时的行为
+    } ?: let {
+        // 为空时的操作
+    }
+
+
+--内联函数--
+  关键字：inline
+  foreach：把传入的函数内联到真正调用的地方去了，减少了函数的调用
+
+--集合变换与序列--
+
+    var list = List(9) { it + 1 }
+
+        //-------------------filter函数demo:过滤每个元素，留下符合条件的
+        val filterList = list.filter { it % 2 == 0 }
+        Log.i(TAG, "filter过滤每个元素:${filterList}")
+
+
+        //-------------------map函数demo：遍历集合可以对每一个元素做同样操作
+        val mapList = list.map { it * 2 + 1 }
+        Log.i(TAG, "map遍历集合可以对每一个做同样操作:${mapList}")
+
+
+        //-------------------mapflat函数demo:遍历嵌套的集合，整理成一个集合
+        val nameList = mutableListOf(
+            arrayListOf("哦豁", "耶嘿"),
+            arrayListOf("哇哇", "酷酷")
+        )
+        val flatMapList = nameList.flatMap {
+            it.map { name ->
+                "- -：$name"
+            }
+        }
+        Log.i(TAG, "flatMap遍历多个集合，整理成一个:${flatMapList}")
+
+
+        //-------------------reduce函数demo：累计操作每一个元素，并给到一个结果
+        val reduceList = list.reduce { acc, i ->
+            acc + i
+        }
+        Log.i(TAG, "reduce累计操作每一个元素，并给到一个结果:${reduceList}")
+
+
+        //-------------------fold函数demo：累计操作每一个元素，并给到一个结果，可以有一个初始值
+        val foldList = list.fold(2) { acc, i ->
+            acc + i
+        }
+        Log.i(TAG, "fold函数demo：累计操作每一个元素，并给到一个结果，可以有一个初始值:${foldList}")
+
+
+        //-------------------joinToString函数demo：可以把字符串插入到每个元素的间隔
+        val joinList = list.joinToString(separator = "-", prefix = "开始：", postfix = "：结束了")
+        Log.i(TAG, "joinList:${joinList}")
+
+
+
+        //-------------------takeWhile函数demo：遇到不满足条件的就把前面满足的返回
+        val takeWhileList = list.takeWhile { it < 5 }
+        Log.i(TAG, "takeWhile函数demo：遇到不满足条件的就把前面满足的返回:${takeWhileList}")
+
+
+
+        //-------------------count函数demo：计算多少个字符
+        val countList = list.count { it < 5 }
+        Log.i(TAG, "count函数demo：计算多少个字符:${takeWhileList}")
+
+
+        val lenth = "hhahahehewuwuheueh".count()
+        val lenth2 = "hhahahehewuwuheueh".count {
+            it == 'n'
+        }
+        Log.i(TAG, "count函数demo：计算多少个字符:lenth-${lenth},lenth2-$lenth2")
+
+
+
+
+        //-------------------find函数demo：当前元素满足条件就返回
+        val findList = list.find { it < 9 }
+        Log.i(TAG, "find函数demo：当前元素满足条件就返回:${findList}")
+
+
+
+        //-------------------groupBy函数demo：过滤条件，把满足条件的按照条件分类，生成map
+        val groupList = list.groupBy { it %3 }
+        Log.i(TAG, "groupBy函数demo：过滤条件，把满足条件的按照条件分类，生成map:${groupList}")
+    }

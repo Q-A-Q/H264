@@ -1,0 +1,27 @@
+--介绍--
+提供需在后台长期运行的服务，无用户界面、在后台运行、生命周期长
+
+--分类--
+startService,bindService
+
+--生命周期--
+startService
+    onCreate，onStarCommand，onDestroy
+
+bindService
+    onCreate,onBind,onUnbind,onDestroy
+
+外部调用的方法
+startService
+    startService,stopService
+
+bindService
+    bindService,unBindService
+
+内部自动调用的方法
+    onCreate,onStarCommand,onBind,onUnBind,onDestroy
+
+----
+用bindService+startService的方式可以同时享受两者的优点，可以持久后台运行并且可以通过调用者操作Service
+
+

@@ -1,0 +1,147 @@
+裁剪音频
+    —api—
+    mediaExtractor：读取压缩数据的解压工具
+* setDataSource（path）
+* getTrackCount（）：音视频轨道数量  tracks
+* track.getTrackFormat:format是个map，通过key获得值；format.getString()
+    * KEY_MINE:类型--audio/,video/ ，Int
+* selectTrack(int-mine):选择轨道
+* seekto(time):音频视频都可以seek
+* getSampleTime：时间戳
+* advance：丢弃数据
+* readsampledata（buffer，offset）：读取压缩数据，给到buffer
+// mediaExtractor-> MediaCodec.BufferInfo()
+info.size= mediaExtractor.readSampleData(buffer, 0);
+info.presentationTimeUs = sampleTimeUs;
+info.flags = mediaExtractor.getSampleFlags();
+
+
+    步骤：
+        1、解压工具：获取轨道信息
+        2、初始化解码器
+        3、解压文件，送入解码器
+        4、解码内容
+
+
+@SuppressLint("WrongConstant")
+@Throws(Exception::class)
+fun clip(sourcePath: String, outPath: String, begin: Long, end: Long) {
+    if (begin > end) {
+        Log.i(TAG, "invalid time")
+        return
+    }
+    /** 步骤一获取轨道信息*/
+    //解码器
+    val mediaExtractor = MediaExtractor()
+    //设置数据源
+    mediaExtractor.setDataSource(sourcePath)
+    //过滤轨道
+    val audioTrack = selectTrack(mediaExtractor)
+    Log.i(TAG, "audioTrack:$audioTrack")
+    //选择轨道
+    mediaExtractor.selectTrack(audioTrack)
+    //seek
+    mediaExtractor.seekTo(begin, MediaExtractor.SEEK_TO_NEXT_SYNC)
+    //获取轨道信息
+    val format = mediaExtractor.getTrackFormat(audioTrack)
+
+
+    /** 步骤二 初始化解码器,相关配置：输出地址，容器等*/
+    //创建解码器-根据解压得到的format
+    val mediaCodec =
+        MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME) ?: "")
+    val mediaCodecBufferInfo = MediaCodec.BufferInfo()
+    //设置解码器参数
+    mediaCodec.configure(format, null, null, 0)
+    //开始解码
+    mediaCodec.start()
+    //设置解码数据容器最大
+    val maxBufferSize = if (format.containsKey(MediaFormat.KEY_MAX_INPUT_SIZE)) {
+        format.getInteger(MediaFormat.KEY_MAX_INPUT_SIZE)
+    } else {
+        100 * 1000
+    }
+    //设置解码数据容器
+    val readPcmBuffer = ByteBuffer.allocateDirect(maxBufferSize)
+
+
+    //设置输出后文件
+    val outPCM = File(outPath)
+    val writeChannel = FileOutputStream(outPCM).channel
+
+
+
+
+
+
+    /** 步骤二 解码读取文件，核心：1.解压器解压数据 2.判断时长丢弃内容 3.解码数据*/
+    while (true) {
+        Log.i(TAG, "解压器解压数据")
+        //查询解码器可用内容
+        val inIndex = mediaCodec.dequeueInputBuffer(1000)
+
+
+        val inputBuffer = mediaCodec.getInputBuffer(inIndex)
+
+
+        Log.i(TAG, "inIndex：$inIndex")
+        //读取解压数据到解码器内
+        if (inIndex > 0) {
+            //视频当前时间戳
+            val sampleTime = mediaExtractor.sampleTime
+            Log.i(TAG, "判断时长:$sampleTime")
+            if (sampleTime == -1L) {
+                Log.i(TAG, "时长-1，跳出循环")
+                break
+            } else if (sampleTime < begin) {
+                //丢弃
+                Log.i(TAG, "时长小于开始时间，丢弃当前帧")
+                mediaExtractor.advance()
+            } else if (sampleTime > end) {
+                Log.i(TAG, "时长大于开始时间跳出循环")
+                break
+            }
+            Log.i(TAG, "sampleTime:$sampleTime")
+            //核心点：解压数据
+            mediaCodecBufferInfo.size = mediaExtractor.readSampleData(readPcmBuffer, 0)
+            mediaCodecBufferInfo.presentationTimeUs = sampleTime
+            mediaCodecBufferInfo.flags = mediaExtractor.sampleFlags
+
+
+            //获取真实数据
+            val pcmContent = ByteArray(readPcmBuffer.remaining())
+            readPcmBuffer.get(pcmContent)
+
+
+            //解码数据
+            Log.i(TAG, "解码数据")
+            inputBuffer?.clear()
+            inputBuffer?.put(pcmContent)
+            mediaCodec.queueInputBuffer(
+                inIndex,
+                0,
+                mediaCodecBufferInfo.size,
+                mediaCodecBufferInfo.presentationTimeUs,
+                mediaCodecBufferInfo.flags
+            )
+
+
+            //释放当前解压
+            mediaExtractor.advance()
+        }
+
+
+        val outIndex = mediaCodec.dequeueOutputBuffer(mediaCodecBufferInfo, 1000)
+        Log.i(TAG, "outIndex：$outIndex")
+        if (outIndex >= 0) {
+            Log.i(TAG, "-----------解码完成读取文件---------------")
+            val decodeBuffer = mediaCodec.getOutputBuffer(outIndex)
+            writeChannel.write(decodeBuffer)
+            mediaCodec.releaseOutputBuffer(outIndex, false)
+        }
+    }
+    writeChannel.close()
+    mediaExtractor.release()
+    mediaCodec.stop()
+    mediaCodec.release()
+}

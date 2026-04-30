@@ -1,0 +1,60 @@
+应用
+
+1.处理流(BufferedXXX)配合节点流(XXXInputStream/OutputStream和XXXWriter/Reader)
+
+实例：当系统提供的方法返回的是FileOutputStream时，想写入字符串，则配合使用缓存流BufferedWriter和转换流OutputStreamWriter
+        String data = "hello my life";
+        FileOutputStream fileOutputStream = openFileOutput("hello.txt", Context.MODE_PRIVATE);
+        BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(fileOutputStream));
+        bw.write(data);
+        bw.close();
+
+实例：当系统提供的方法返回是FileInputStream时，想读出字符串信息。则配合使用BufferedReader和InputStreamReader
+        FileInputStream fileInputStream = openFileInput("hello.txt");
+        BufferedReader br = new BufferedReader(new InputStreamReader(fileInputStream));
+        StringBuilder sb = new StringBuilder();
+        String line = null;
+        while ((line = br.readLine()) != null) {
+            sb.append(line);
+        }
+        Log.d("xl", sb.toString());
+        br.close();
+
+
+2. 输入流(FileInputStream等)配合使用ByteArrayOutputStream(内存数组流)，将输入流内容一次性输出
+
+            String fileName = "sdcontent.txt";
+            File dir = Environment.getExternalStorageDirectory();
+            File file = new File(dir, fileName);
+
+
+            FileInputStream fis = new FileInputStream(file);
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+
+
+            byte[] buffer = new byte[1024];
+            int len = -1;
+            while ((len = fis.read(buffer)) != -1) {
+                baos.write(buffer,0,len);
+            }
+
+
+            Log.d("xl", baos.toString());
+            fis.close();
+
+
+
+3.使用ObjectOutputStream将得到的密钥Key对象存储
+
+//生成随机秘钥
+SecretKey secretKey = KeyGenerator.getInstance("AES").generateKey();
+//序列化秘钥到磁盘上
+FileOutputStream fos = new FileOutputStream(new File("heima.key"));
+ObjectOutputStream oos = new ObjectOutputStream(fos);
+oos.writeObject(secretKey);
+
+
+//从磁盘里读取秘钥
+FileInputStream fis = new FileInputStream(new File("heima.key"));
+ObjectInputStream ois = new ObjectInputStream(fis);
+Key key = (Key) ois.readObject();

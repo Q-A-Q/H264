@@ -1,0 +1,54 @@
+ ******文件 file*******
+
+1、构造方法
+    public File(String pathname)
+    public File(String parent, String child)
+    public File(File parent, String child)
+    public File(URI uri)
+2、创建方法
+    public boolean createNewFile() //创建文件，文件存在则不创建
+    public boolean mkdir() //创建文件夹，存在则不创建
+    public boolean mkdirs() //创建文件夹，父文件夹不存在也会创建
+3、常用方法
+    //重命名功能
+    //把文件重命名为指定的文件路径。如果路径相同，则改名即可；如果路径不同，则改名且将文件移动到指定目录下。
+    public boolean renameTo(File dest)
+
+
+    //删除功能
+    //删除文件或者文件夹(其中文件夹中不能有其他文件或文件夹)
+    public boolean delete()
+
+
+    //判断功能
+    public boolean isDirectory()//判断是否是目录
+    public boolean isFile()//判断是否是文件
+    public boolean exists()//判断是否存在
+
+
+    //获取功能
+    public String getAbsolutePath()//获取绝对路径
+    public String getPath()//获取路径 指在new File(xxx)时传的参数
+    public String getName()//获取文件/文件夹名
+    public long length()//获取长度 字节数
+    public long lastModified()//获取最后一次的修改时间 ms值
+    public String[] list()//获指定目录下的所有文件/文件夹的名称
+    public File[] listFiles()//获指定目录下的所有文件/文件夹
+
+    //文件存放path
+    String strPath = "E:\a\aa\aaa.txt";
+    File file = new File(strPath);
+    //文件存放path
+    if(!file.exists())){
+    file.file.mkdirs();
+    }
+
+    String strPath = "E:\a\aa\aaa.txt";
+    //文件存放path
+    File file = new File(strPath);
+    //首先看父类文件夹有没有
+    File fileParent = file.getParentFile();
+    读取assets文件夹下的文件资源
+    https://blog.51cto.com/u_16213363/7242628
+
+

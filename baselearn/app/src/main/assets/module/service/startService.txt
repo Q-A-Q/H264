@@ -1,0 +1,44 @@
+--startService--
+定义
+    最普通，常用的后台服务service
+特点
+    不可以通信，调用方退出后，service仍然存在
+
+使用步骤
+    1.新建子类：继承service类
+        主要方法是：onStartCommand
+    2.构建intent对象：启动service的
+    3.启动服务：调用starService
+    4.注意：需要再manifest里面注册service服务
+    5.ex：startService(Intent(this,MyService::java.class))
+
+----demo---
+步骤1
+class StartService : Service() {
+    override fun onCreate() {
+        Log.i(TAG, "onCreate")
+        super.onCreate()
+    }
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Log.i(TAG, "onStartCommand")
+        //这里做一些事情
+        return super.onStartCommand(intent, flags, startId)
+    }
+
+    override fun onDestroy() {
+        Log.i(TAG, "onDestroy")
+        super.onDestroy()
+    }
+    override fun onBind(p0: Intent?): IBinder? {
+        Log.i(TAG, "onBind")
+        return null
+    }
+}
+
+步骤2:开始，停止一个服务
+    startService(Intent(this@StartServiceActivity, StartService::class.java))
+    stopService(Intent(this@StartServiceActivity, StartService::class.java))
+
+步骤4：注册Service服务
+      <service android:name=".MyService"/>
+

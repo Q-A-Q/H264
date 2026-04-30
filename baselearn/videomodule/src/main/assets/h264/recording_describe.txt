@@ -1,0 +1,140 @@
+—问题解答--
+1、什么是NAL
+    网络抽象层：不仅是网络传输，普通的也适用；一帧等同于一个nal；
+
+2、什么是VCL
+    视频编码层 
+
+3、码率是什么？
+ 编码的时候，控制编码字节流的长度，表现在视频画面的清晰度；越高，越清晰
+
+4、安卓10以后的录屏需要在服务里才行，这里 实战的内容执行不了
+https://blog.csdn.net/weixin_42602900/article/details/128340037
+
+
+
+NAl头|RBSP|NAl头|RBSP|NAl头|RBSP
+
+        sodb：数据比特串-16进制的h264文件
+        rbsp：数据的载体-装sodb的盒子，有00001开始结束标志
+        ebsp：替换一些冲突的00001
+
+
+
+
+—实战录屏保存h264—
+
+
+
+—api
+ //录屏管理工具  
+mediaProjectionManager
+        //获取mediaProjection
+        getMediaProjection
+        
+mediaProjection
+        //创建虚拟现实，和mediacodec建立联系
+        createVirtualDisplay
+
+mediaCodec
+        //创建录屏
+        createEncoderByType
+        //关键！！！！创建虚拟场地和录屏关联 
+        createInputSurface
+        //设置编码位置 
+        configure
+        //所有buffer信息 
+        BufferInfo
+        //查询编码的数据
+        dequeueOutputBuffer
+        //关键！！！！  取出编码后的数据，h264
+        getOutputBuffer
+        //通知取出不渲染
+        releaseOutputBuffer
+
+mediaformat
+
+步骤一
+    获取录屏，sd卡权限
+步骤二
+    获取系统录屏服务
+步骤三
+* 场景编码实例：录屏对象，存储地址
+* 初始化编码器 
+    * 创建编码器：MediaCodec.createEncoderByType
+    * 设置编码参数：MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height)
+    * 设置虚拟的场景：mediaCodec.createInputSurface();
+    * 使用录屏对象和场景创建联系：mMediaProjection.createVirtualDisplay
+解码 ======》json----》 自身提供了 你想要的信息 jiema
+this.width = 640;
+
+this.height = 1920;
+
+// 编码 -----》 输出json 基本 款考 sps pps 解码 json
+// 编码 json
+MediaFormat format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height);
+
+
+
+try {
+
+mediaCodec = MediaCodec.createEncoderByType("video/avc");
+
+// 1s 20 david 生产黄豆 20个黄豆 每秒 每隔30个数量 绿豆
+// GOP 很长 -----》 30 I强制 直播 强制
+//
+format.setInteger(MediaFormat.KEY_FRAME_RATE, 20);
+
+// 30帧 一个I帧
+format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 30);
+
+// 码率 width heigth 帧 码率 zip txt 100k zip（h264） 50k 20k
+format.setInteger(MediaFormat.KEY_BIT_RATE, width * height);
+
+format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
+
+// 后面 编码标志位
+mediaCodec.configure(format,null,null,CONFIGURE_FLAG_ENCODE);
+// mediaCodec david ---》场地 越大 1 越小 2 1dp-----
+Surface surface= mediaCodec.createInputSurface();
+
+// mMediaProjection---屏幕 ----》 虚拟的屏幕
+mMediaProjection.createVirtualDisplay("jett-david", width, height, 2,
+
+DisplayManager.VIRTUAL_DISPLAY_FLAG_PUBLIC,
+surface, null, null
+
+);
+* 子线程编码
+    * 获取全部buffer：mediaCodec.dequeueOutputBuffer
+    * 拿到数据：mediaCodec.getOutputBuffer(outIndex);
+    * 写入本地：FileUtils.writeBytes(ba);
+    * 通知mediacodec取出数据，释放：mediaCodec.releaseOutputBuffer(outIndex, false
+mediaCodec.start();
+MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+
+while (true) {
+
+//直接拿到输出，不用管输入，输入已经被实现了，录屏数据已经建立了链接
+int outIndex = mediaCodec.dequeueOutputBuffer(info, 10000);
+
+if (outIndex >= 0) {
+
+// 编码的数据
+ByteBuffer byteBuffer = mediaCodec.getOutputBuffer(outIndex);
+
+byte[] ba = new byte[byteBuffer.remaining()];
+
+byteBuffer.get(ba);//将容器的byteBuffer 内部的数据 转移到 byte[]中
+FileUtils.writeBytes(ba);
+FileUtils.writeContent(ba);
+mediaCodec.releaseOutputBuffer(outIndex, false
+
+);
+}
+
+
+    
+
+
+

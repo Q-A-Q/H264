@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/fragment_nor_title_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="NorFragment"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+
+    <Button
+        android:id="@+id/fragment_btn_one"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="fragment1"
+        app:layout_constraintEnd_toStartOf="@id/fragment_btn_two"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/fragment_nor_title_tv"/>
+
+    <Button
+        android:id="@+id/fragment_btn_two"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="fragment2"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/fragment_btn_one"
+        app:layout_constraintTop_toBottomOf="@id/fragment_nor_title_tv"/>
+
+
+    <FrameLayout
+        android:id="@+id/fragment_nor_container_fl"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/view_fragment_nor_content_sv"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/fragment_btn_one"/>
+
+
+    <ScrollView
+        android:id="@+id/view_fragment_nor_content_sv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/fragment_nor_container_fl"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <TextView
+            android:id="@+id/view_fragment_nor_content_tv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

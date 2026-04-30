@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:requestLegacyExternalStorage="true">
+        <activity
+            android:name=".opengl.filter.FilterOpenglActivity"
+            android:exported="false" />
+        <activity
+            android:name=".opengl.fbo.FboOpenglActivity"
+            android:exported="false" />
+        <activity
+            android:name=".opengl.normal.BaseOpenglActivity"
+            android:exported="false" />
+        <activity
+            android:name=".opengl.OpenglActivity"
+            android:exported="false" />
+        <activity
+            android:name=".audio.mix.AudioMixActivity"
+            android:exported="false" />
+        <activity android:name=".audio.clip.AudioPcmClipActivity" />
+        <activity android:name=".audio.AudioActivity" />
+        <activity android:name=".VideoActivity" />
+        <activity android:name=".h264.H264Activity" />
+        <activity android:name=".h264.player.H264PlayerActivity" />
+        <activity android:name=".h264.recording.H264RecordingActivity" />
+        <activity android:name=".camera.CameraXActivity" />
+    </application>
+    <uses-feature android:name="android.hardware.camera.any" />
+
+    <uses-feature
+        android:glEsVersion="0x00020000"
+        android:required="true" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+</manifest>

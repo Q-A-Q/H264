@@ -1,0 +1,106 @@
+--Collection--
+1.集合和数组的区别
+  a.长度区别： 集合可变，数组固定
+  b.内容区别：集合可以存不同类型元素，数组存储同一种元素
+  c.元素类型区别：集合只能存引用类型，数组可以存基本/引用
+
+2.集合的分类
+   list:arrayList,vector,LinkedList
+   set:hashSet,TreeSet
+  ￼
+3.功能概述
+  a.添加功能
+    add(Object o):添加一个元素
+    addAll(Collction o)：添加一个集合
+  b.删除功能
+    clear():移除所有元素
+    remove(Object 0):移除一个元素
+    removeAll(collection o):移除包含集合的所有元素
+  c.判断功能
+    contains（Object o）:是否包含该元素
+    containsAll(collection o):是否包含指定集合(所有都包含才返回true)
+    isEmpty():是否为空
+  d.交集功能
+    retainAll(collection o):A,B做交集比较，同时把交集元素给A，返回值boolean是指A是否改变
+  f.长度功能
+    size()
+  h.获取功能
+    Iterator
+  i.转换成数组
+    toArray
+
+--List--
+  是一个有序的Collection,控制索引，允许重复的元素
+  1.基本功能
+    a.插入功能
+        add(int Index,Object element):指定位置插入指定元素
+    b.获取功能
+        get（int Index）:根据索引获取元素
+    c.修改功能
+        set(int index,Object element):修改指定索引元素,返回被修改元素
+    d.删除功能
+        remove（int index）:删除指定索引元素
+    e.迭代功能（可以并发修改元素）
+        listItrator.remove():在遍历的时候删除
+  2.三个基本子类
+        ArrayList:底层数组，查询快，增删慢，线程不安全，效率高
+        Vector：底层数组，查询快，增删慢，线程安全，效率低
+        LinkeList：底层链表，查询慢，增删快，线程不安全，效率高
+
+--Set--
+      不包含重复元素，无序
+            HashSet：无序，唯一
+            LinkedHashSet:有序，唯一
+            TreeSet:排序，唯一
+  ￼
+--泛型--
+    1.泛型类
+        a、定义
+        public class ObjectTool<T>{
+            private T obj;
+            public T getObject(){
+                return obj;
+            }
+            public void setObj(T obj){
+                this.obj=obj;
+            }
+         b、使用
+         ObjectTool<String> to=new ObjectTool<String>();
+         to.setObj(new String("lucas"));
+
+         ObjectTool<Int> to=new ObjectTool<Int>();
+         to.setObj((18));
+
+    2.泛型方法
+        a、定义
+         public class ObjectTool{
+            public<T> void show(T obj){
+                system.out.println(t)
+            }
+           }
+         b、使用
+            ObjectTool to=new ObjectTool();
+            to.show("")
+            to.show(18)
+
+      3、泛型接口
+        a、定义
+        public interface Inter<T>{
+            public abstract void show(T t);
+        }
+        b、使用
+        public class InterImplement<T> implement Inter<T>{
+            public void show(T t){
+                sop(t);
+            }
+        }
+                InterImplement<String> to=new InterImplement<String>();
+                 to.show(new String("lucas"));
+
+                 InterImplement<Int> to=new InterImplement<Int>();
+                 to.show((18));
+
+
+        }
+
+

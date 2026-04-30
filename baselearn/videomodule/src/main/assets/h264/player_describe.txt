@@ -1,0 +1,126 @@
+--2个api--
+    1、mediaPlayer  ：封装好的，解析并使用surfaceview渲染
+    2、mediaCodec：对音视频编解码的类 
+
+--流程--
+    代码调用->cpu指令读取磁盘视频->media解码->数据->suface->屏幕
+    cpu只在开始的时候参与调用，解码、渲染、都是dsp做的
+
+--解码的类型--
+    1、视频硬解码dsp
+            过程：系统将一个文件分离成为h264yuv视频数据流和aac音频数据流，然后使用“解码芯片”处理，得到的一帧帧画面交给gpu/cpu显示，就是硬解码的过程
+            解码芯片：移动端的硬解码依靠dsp芯片，不是gpu也不是cpu
+            产生原因：因为所有解码流程都是一致的，解码/编码的流程和算法相同，所以从cpu中抽出来独立芯片
+
+    2、软解码
+
+
+
+—media解码理解--
+难点：因为dsp和cpu不在同一个设备，所有没有监听回调数据，只有数据流动；media提供了一个容器； 
+只能硬件设备给到空闲buffer给外部使用
+
+dsp：
+        1、送数据接口方法
+        2、取数据方法
+mediacodec封装了一套方法：提供容器取数据送入dsp，取出解码数据给view
+        1、查询得到空闲容器：buffer
+        2、mediacodec把数据放入容器，送给dsp
+        3、dsp解码数据给到数据接收方
+        4、数据接收方渲染数据view，清空buffer放回去
+        
+
+h264的特性
+1、算法时间复杂度，空间复杂度高度相同
+2、解码流程和算法相同
+
+
+
+cpu解码：软解码-兼容性最高
+
+固定设备：硬解码-拆分成各种小元器 件-兼容性差
+
+解码芯片：dsp芯片，不是gpu也不是cpu
+
+硬解码：系统将flv文件分离成h264视频数据流，和acc音频数据流，然后将数据流转交给dsp芯片进行处理，dsp将处理好的画面转交给gpu/cpu显示在屏幕上
+
+面试题：视频直播如何解码？如果考虑兼容性？
+先使用硬解码，如果不支持就走软解码
+
+
+
+
+1、cpu开始指令后，不在参与编解码，直到结束或者seek （mediacodec  ）
+2、dsp创建解码任务，找到磁盘，开始解码16进制，解析成yuv
+3、gpu把解码后的数据显示在屏幕上
+
+
+
+android实战
+1、surfaceview-需要渲染的容器
+2、mediacodec-用来解码的类
+3、线程和数据处理 
+
+—关键api—
+   — mediacodec
+
+       //获取可以用的buffer下标:  ableIndex
+       dequeueInputBuffer(timeout)
+
+        //获取所有bufffer:   allBuffer
+        getInputBuffer:
+
+                    //获取可用buffer:  ableBuffer
+                     allBuffer.get(ableIndex)
+
+                                //可用buffer装入需要解码的数据
+                               ableBuffer.put(byte,start,length)
+
+        //buffer的信息
+        BufferInfo：
+
+        //通知mediacodec解码开始
+        queueInputBuffer(index,offset,length,0,0) ：
+
+        //拿到解码后的index
+        dequeueOutputBuffer(bfInfo,timeout)
+
+        //通知渲染到surface
+        releaseOutputBuffer(outIndex,isRender)
+
+   -- mediaformat
+    
+
+
+--解码实战步骤--
+      步骤一、ffmpeg转换一个h264视频，并传入sd卡目录下
+        a、ffmpeg -i input.mp4 -c:v copy -bsf:v h264_mp4toannexb -an out.h264
+    b、data/data/packge/cache/out.h264
+      步骤二、代码层面
+        a、需要读取sd卡权限：user-permiss 读写，检查权限操作
+        b、创建h264Player：
+    * 文件路径path，
+    * 渲染布局surface，
+    * 解码器mediaCodec
+    * 开始解码方法
+        //创建解码器：设置解码类型
+        mediaCodec = MediaCodec.createDecoderByType("video/avc")
+
+
+        //创建解码器参数：视频解码，参数
+        val mediaFormat = MediaFormat.createVideoFormat("video/avc", 2110, 1624)
+        //设置解码器参数：帧率
+        mediaFormat.setInteger(MediaFormat.KEY_FRAME_RATE, 15)
+        //设置解码属性：参数，渲染view，是否加密
+        mediaCodec?.configure(mediaFormat, surface, null, 0)
+       
+        c、创建解码线程：runnble
+        d、构建解码流程：
+    * 获取流：解析h264文件，转换成字节流
+    * mediacodec获取可用buffer
+    * mediacodec查询的buffer信息
+    * 计算拿取帧数据：用分隔符找流数据的一帧，丢到mediacodec的buffer里面
+    * mediacodec解码
+    * mediacodec渲染 
+    步骤三、播放器能力
+        a、播放

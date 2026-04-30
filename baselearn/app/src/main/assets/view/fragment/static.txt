@@ -1,0 +1,46 @@
+--使用步骤--
+
+        步骤1：定义fragment布局，使用控件fragment，并在name中使用步骤2定义的fragment（全限定类名）
+        步骤2：自定义fragment类，在oncreateview方法中，使用LayoutInflate方法填充布局，这里必须是false
+
+--demo--
+        步骤1:
+                 <fragment
+                     android:id="@+id/fragment_static_one"
+                     android:layout_width="0dp"
+                     android:name="com.lucas.baselearn.view.fragment.StaticFragmentOne"
+                     android:layout_height="match_parent"
+                     app:layout_constraintEnd_toStartOf="@id/fragment_static_two"
+                     app:layout_constraintStart_toStartOf="parent"
+                     app:layout_constraintTop_toTopOf="parent"/>
+
+        步骤2：
+             class StaticFragmentOne : Fragment() {
+                 override fun onCreateView(inflater: LayoutInflater,container: ViewGroup?,savedInstanceState: Bundle?): View? {
+                     return LayoutInflater.from(context).inflate(R.layout.fragment_layout_static_one, container, false)
+                 }
+             }
+
+             class StaticFragmentTwo : Fragment() {
+                 override fun onCreateView(inflater: LayoutInflater,container: ViewGroup?,savedInstanceState: Bundle?): View? {
+                     return LayoutInflater.from(context).inflate(R.layout.fragment_layout_static_two, container, false)
+             }
+
+
+引申：inflate(int resource, ViewGroup root, boolean attachToRoot)
+
+* 如果root为null，attachToRoot将失去作用，设置任何值都没有意义。
+
+* 如果root不为null，attachToRoot设为true，则会给加载的布局文件的指定一个父布局，则将我们加载的视图做为子视图添加到root视图中，解析并保留加载布局的layoutparam属性。
+
+* 如果root不为null，attachToRoot设为false，则会给加载的布局文件的指定一个父布局，（参考下面链接）生成一个layoutparam属性给加载布局文件，加载文件自己的layoutparam会失效。
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,85 @@
+--生命周期--
+onCreate:当Activity被创建的时候，初始化一些动作，例如：创建View，获取之前activity的bundle信息。
+
+onRestart:当从Stop的转态唤醒的时候，会调用此方法，优先于Onstart；
+
+onStart：对用户可见的时候调用；oncreate方法都可以在这执行，部分初始化
+
+onResume：开始交互，位于栈的顶部；申请资源，动画交互可以在这里初始化
+
+onPause：不能交互，提交用于未保存，切发生了变化的持久化数据，停止比较耗cpu的事情（广播接收器，传感器，动画等）；
+从源码原理的解释：https://www.jianshu.com/p/90bb10152766
+
+onStop：当完全不可见的时候：①新的activity被执行 ②一个已经存在的activity被切换到前端③acticity被销毁
+
+onDestroy：①使用finish方法 ②系统节省空间销毁； 可以用isFinishing方法判断
+
+生命周期：onCreate onStart onResume onPause onStop onDestroy
+
+退出数据的时候在onStop中保存，使用onSaveInstanceState
+
+为什么要细分这么多生命周期：http://www.360doc.com/content/14/1012/10/1370831_416261529.shtml
+
+当一个Activity需要跳转的时候，会先执行onPause暂时所有资源，在跳转到另一个Activity 执行onCreate onStart onResume ，在回来执行onStop onDestroy
+
+--注册方式--
+manifest->application->activity
+
+注意：intent-filter 的相关属性，启动页面，或者隐示跳转
+    <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+     </activity>
+
+
+--启动模式--
+
+一.四种模式介绍
+①standard 标准模式：每次都会创建一个新的实例
+   生命周期：oncreate onstart onresume 都会执行
+
+
+②singleTop 顶部复用模式：
+    1、当处于顶部的时候，不会创建新的实例入栈；
+    2、当新创建的时候，会和standard模式一样，创建一个activity入栈；
+  生命周期：当在顶部的时候，不会调用onCreate和onStart，使用onNewIntent()
+  应用场景：浏览器的书签，跳转自己activity，一个页面被多次复用的时候
+
+
+
+
+③singleTask 栈内复用模式：处于栈内的时候，不会创建新的实例入栈
+   生命周期：不会调用onCreate和onStart，使用onNewIntent()
+   应用场景：Home页面
+
+
+
+④singleInstance 单实例模式：位于一个单独的栈中
+常使用于系统中的应用，比如Launch、锁屏键的应用等等
+
+二. 启动模式的注册方式
+①和activity在manifest中注册
+ <activity android:name="..activity.MultiportActivity" android:launchMode="singleTask"/>
+
+②动态注册
+在启动activity跳转页面的时候使用addflag动态注册
+        Intent intent = new Intent();
+        intent.setClass(context, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+context.startActivity(intent);
+注意：动态注册优先级高于manifest
+
+
+返回清空栈：
+
+alwaysRetainTaskState
+
+
+如果将最底层的那个Activity的这个属性设置为true，那么上面所描述的默认行为就将不会发生，任务中所有的Activity即使过了很长一段时间之后仍然会被继续保留。
+
+clearTaskOnLaunch
+
+
+如果将最底层的那个Activity的这个属性设置为true，那么只要用户离开了当前任务，再次返回的时候就会将最底层Activity之上的所有其它Activity全部清除掉。简单来讲，就是一种和alwaysRetainTaskState完全相反的工作模式，它保证每次返回任务的时候都会是一种初始化状态，即使用户仅仅离开了很短的一段时间

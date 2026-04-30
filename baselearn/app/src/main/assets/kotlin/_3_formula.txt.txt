@@ -1,0 +1,37 @@
+****表达式****
+
+--变量和常量--
+1.变量
+        a、普通变量var
+            var nonNull :String="lucas"
+        b、只读变量val
+            val nullable:Sting?="lucas"
+
+2.常量
+        const val B="lucas"
+        ?.:判空的操作，不为空就执行
+        ?::如果为空，就赋值
+
+3.编译期和运行时常量
+        编译时就可以确定的常量值：const val b=3
+        运行时才能确定的值： val c:Int
+
+--lambda表达式--
+
+1.一个普通的函数：有函数名字 func
+    a、定义
+        fun func(){ println("hello")}
+
+2.一个匿名的函数：没有函数名字
+    a、定义
+        fun{ println("hello")}
+
+    b、匿名函数的传递：
+        val func=fun{ println("hello")}
+
+    c、匿名函数的类型：
+        val func:()->Unit=fun{ println("hello")}
+
+3.lambda表达式的类型
+    a、  val lambda:()->Unit={ println("lucas")}
+    b、  val lambda:(Int)->Unit={p:Int-> println(p)}

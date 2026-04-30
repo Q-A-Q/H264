@@ -1,0 +1,100 @@
+--内置类型 --
+
+--基本类型--
+1.基本数据类型
+        字节：Byte、整形：Int&Long、浮点型：Float&Double、字符：char、字符串：String
+
+--函数--
+    有自己的类型，可以赋值传递，并在合适的情况下调用
+1.函数的定义
+
+        (1)组成：声明，函数名，参数列表，返回值，函数体
+            fun main（args:Array<String>):Unit{}
+
+        (2)函数的类型
+            a、 fun foo(){}
+            ()->Unit
+            b、 fun foo(p:Int):String{}
+            (Int)->String
+            c、 class Foo{ fun foo(p:Int,y:String):Any{}}
+            Foo.(Int,String)->Any
+
+        (3)函数的引用
+            a、 fun foo(){}
+                ::foo
+            b、 fun foo(p:Int):String{}
+                ::foo
+            c、 class Foo{ fun foo(p:Int,y:String):Any{}}
+                Foo::foo
+
+        (4)函数的传递
+            a、 fun foo(){}
+                val f:()->Unit=::foo    val f=::foo
+            b、 fun foo(p:Int):String{}
+                val g:(Int)->String=::foo val  g=::foo
+            c、 class Foo{ fun foo(p:Int,y:String):Any{}}
+                val h:(Foo,Int,String)->Any= Foo::foo        val  h=Foo::bar
+
+         (5)函数的参数
+            a、变长参数
+                fun main(vararg args:String){}
+
+            b、默认参数
+                fun defaultParameter(x:Int,y:String,z:Long=0L){}
+                调用的时候可以不用传递参数：
+                defaultParameter(18,"lucas)
+
+
+--区间--
+    （1）区间的创建： ..
+        val intRange=1..10  //[1,10]
+        val charRange='a..z'
+        val longRange='1L..100L'
+
+     (2)开区间: until  [1,10)
+        val intRangeExclusive =1 until 10
+
+     (3)倒序区间：downTo
+        val intRangeReverse= 1 downTo 10  //[10,9..1]
+
+     (4)步长区间 step int
+        val intRangeStep = 1..10 step 2
+
+     (5)应用
+         val array=intArrayOf（1,3,5,7,9）
+         for(i in 0 until array.size){
+            println(array[i])
+         }
+
+--数组--
+    （1）数组的创建
+        简单记忆：
+            带Of的：直接在小括号内写要创建的数据
+            不带Of的:需要在小括号内声明多少个，再到大括号内对下标进行处理
+
+        val a=intArrayOf(1,2,3,4,5)
+        val b=IntArray(5){it+1}
+
+     (2)方便打印方法:contentToString
+        a.contentToString()
+
+--集合--
+      (1)类型分类
+       List<T>, Map<K,V>, Set<T>
+
+      (2)状态分类
+       a、可变长度：mutable
+       b、不可变长度
+       c、举例
+            val listOf = ListOf("a", "b", "c")
+            val mutableList = MutableList(2) { "" + it + 1 }
+
+            val mapOf = mapOf("name" to 20)
+            val mutableMapOf = mutableMapOf(10 to "age")
+
+      (3)Pair
+        举例：
+            val pair= "X" to "k"
+            val pair=Pair("x","k")
+            val first=pair.first
+            val second=pair.second

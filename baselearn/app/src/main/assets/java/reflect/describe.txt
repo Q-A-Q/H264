@@ -1,0 +1,122 @@
+ ******反射 reflect*******
+    1、定义：在"运行状态中"，对任意一个类都能知道它的属性和方法；对任何对象都能调用他的任意方法和属性；
+
+    2、原理：所有类都是java.lang.class的额子类，都能通过class类得到具体的类对象
+
+    3、用法步骤：
+        1.获取类对象，2.拿到实例，3.设置access权限 4.获取修改属性 5.获取使用方法
+
+    注意：所有方法的使用，值的获取都要设置权限后，不然会crash
+    注意2：方法的获取，记得参数一定要写上
+    注意3：属性的获取，一定要用获取私有的方法
+    注意4：就是拿类，拿构造方法，拿实例，拿成员，拿方法，执行方法
+
+--获取类的对象--Class.forName
+    ①类名.Class,②对象.getClass(),③Class.forName("xxx")，④子类.class.getSuperClass() ⑤包装类.class
+    1、根据类得到类名
+              val simpleName = ReflectObjectInstance::class.simpleName
+              val qualifiedName = ReflectObjectInstance::class.qualifiedName
+
+    2、获取类的对象
+            val classInstance = Class.forName(ReflectObjectInstance::class.qualifiedName)
+
+
+--Field-类的属性--getDeclaredField
+
+**反射属性基本步骤**
+    1、获取类的对象，创建反射实例：
+        val classInstance = Class.forName(ReflectObjectInstance::class.qualifiedName)
+        val objectInstance = classInstance.newInstance()
+    2、获取指定属性：val getField = classInstance.getDeclaredField("mName")
+    3、设置属性可以被修改：getField.isAccessible = true
+    4、调用set方法修改属性： getField.set(objectInstance, "ouyang")
+
+**基本方法**
+  ①getField("")获取公共属性 ②getName()属性名字 ③getModifiers()获取修饰符号 ④getType()数据类型 ⑤field.set(object,"new value")属性赋值
+    ⑥get()获取属性 ⑦getDeclareField("")获取属性 ⑧setAccessible(true)设置属性能访问 ⑨getDeclaredMethod()获取所有属性
+
+    1、获取指定属性
+        getField = classInstance.getDeclaredField("mName")
+    2、获取属性名字
+        val fieldName = getField.name
+    3、获取属性修饰符
+        val fieldModifiers = getField.modifiers
+    4、获取属性数据类型
+        val fieldType = getField.type
+
+    5、改变属性的值
+           //创建反射实例
+           val objectInstance = classInstance.newInstance()
+           //设置属性可以被修改
+           getField.isAccessible = true
+           //调用set方法修改属性
+           getField.set(objectInstance, "ouyang")
+
+    6、获取所有属性列表：
+        val getFields = classInstance.declaredFields
+
+
+--Method-类的方法--getDeclaredMethod
+ * ①getMethod(xxx)获取公共方法名字 ②getDeclaredMethod(xx)获取私有方法 ③invoke(对象，方法)执行方法
+ * ④getParameterTypes()获得参数列表 ⑤getReturnType()获得返回值数据类型
+
+    1、获取指定方法：
+        val publicMethod = classInstance.getMethod("getFavorite")
+
+
+
+    2、获取带参数方法：
+         val privateMethod = classInstance.getDeclaredMethod("setAge", Int::class.java)
+
+    3、其他属性：
+        publicMethod.name，publicMethod.typeParameters，publicMethod.returnType
+
+    4、invoke(对象，方法)执行方法
+               //拿到实例的对象，invoke
+              val favoriteReturnValue = publicMethod.invoke(objectInstance)
+              val ageReturnValue = privateMethod.invoke(objectInstance, 16)
+
+--constructor-构造方法getConstructor
+ * 获得带参数的对象实例
+ * ①getConstructor 获得构造方法
+    1、获取带参数构造方法
+        val constructor = classObjectInstance.getConstructor(String::class.java, Int::class.java)
+    2、获取实例
+          //设置权限
+          constructor.isAccessible = true
+          //拿到类实例
+          val objectInstance = constructor.newInstance("lucas", 18)
+    3、拿到类方法执行
+          val privateMethod = classObjectInstance.getDeclaredMethod("getHappy", String::class.java)
+          /设置权限
+          privateMethod.isAccessible = true
+          val methodValue = privateMethod.invoke(objectInstance, "every day")
+
+
+--annotation-注解的获取
+ * ①getAnnotations()
+    1、获取类，成员，方法上的注解
+    getAnnotation(MAnnotation::class.java)
+
+    2、获取注解传入的值
+    getAnnotation(MAnnotation::class.java)?.name
+
+    3、实例
+
+              //对象
+                val classObjectInstance =
+                    Class.forName(ReflectObjectAnnotationInstance::class.qualifiedName)
+                val annotationClassInstance =
+                    classObjectInstance.getAnnotation(MAnnotation::class.java)?.name
+                //实例
+                val objectInstance = classObjectInstance.newInstance()
+                //方法
+                val privateMethod = classObjectInstance.getDeclaredMethod("showAnnotation")
+                privateMethod.isAccessible = true
+                val annotationMethodInstance = privateMethod.getAnnotation(MAnnotation::class.java)?.name
+
+                //属性
+                val getField = classObjectInstance.getDeclaredField("mName")
+                getField.isAccessible = true
+        //        val annotationFieldInstance = getField.getAnnotation(MAnnotation::class.java)?.name
+                val annotationFieldInstance = getField.annotations.toList()

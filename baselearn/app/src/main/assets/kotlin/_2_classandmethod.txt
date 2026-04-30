@@ -1,0 +1,61 @@
+****类型初步****
+
+--空类型安全--
+1.空类型安全概念
+        a、不可以空
+            var nonNull :String="lucas"
+        b、可以为空
+            var nullable:Sting?="lucas"
+
+2.几个操作符号：
+        !!:确定不为空
+        ?.:判空的操作，不为空就执行
+        ?::如果为空，就赋值
+
+--智能类型转换--
+    is:判断是否是一个类型
+    as?:安全转换，失败返回null
+
+--拓展方法--
+    可以在已有的方法上新增自己的骚操作
+    例子：
+        fun Float.getMax(v1:Float):Float{
+            return if(this>v1) this else v1
+        }
+
+--类和接口--
+
+1.类的定义
+    class SimpleClass{
+        var x:Int
+        constructor(x:Int){
+        this.x=x
+        }
+    }
+
+2.接口的定义
+    (1)定义
+    interface SimpleInf{
+        fun method()
+    }
+    （2）实现
+    class SimpleClass : SimpleInf{
+        override fun method(){
+        }
+    }
+
+3.抽象类的定义：abstract
+    （1）定义
+        抽象方法必须被复写，普通方法需要加open 不然不能被复写。
+        普通类如果要被继承需要添加 open
+
+        abstract class SimpleAbs{
+            abstract fun absMethod(){}
+            open fun overrideMethod(){}  //默认不可以复写，复写需要加open
+            fun nonOverrideMethod(){}
+        }
+      （2）抽象类的继承
+
+        class SimpleClass:SimpleAbs(),SimpleInf{
+
+        }

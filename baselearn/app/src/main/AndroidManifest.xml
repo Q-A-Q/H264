@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE/"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+
+    <!--    camera permission-->
+    <uses-feature android:name="android.hardware.camera.any"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Baselearn"
+        tools:targetApi="31">
+
+        <!--        四大组件-->
+        <activity android:name=".module.FourModuleActivity" />
+        <!--        四大组件-activity-->
+        <activity android:name=".module.PageActivity" />
+        <!--        activity-jump-->
+        <activity android:name=".module.activity.JumpPageActivity" />
+        <!--        activity-life-->
+        <activity android:name=".module.activity.LifeActivity" />
+        <!--        activity-result-->
+        <activity
+            android:name=".module.activity.JumpPageResultActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="learn hidden jump" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="hidden" />
+            </intent-filter>
+        </activity>
+
+        <!--        四大组件-service-->
+        <activity android:name=".module.ServiceActivity" />
+        <!--        service-service-start-->
+        <service android:name=".module.service.StartService"/>
+        <!--        service-activity-start-->
+        <activity android:name=".module.service.StartServiceActivity" />
+        <!--        service-service-bind-->
+        <service android:name=".module.service.BindService"/>
+        <!--        service-activity-bind-->
+        <activity android:name=".module.service.BindServiceActivity"/>
+        <!--        service-activity-remote-->
+        <activity android:name=".module.service.RemoteServiceActivity"/>
+
+        <!--        四大组件-broadcast-->
+        <activity android:name=".module.BroadCastReceiverActivity" />
+        <!--        broadcast-nor-->
+        <receiver android:name=".module.broadcast.NorBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="send_nor_broadcastReceiver"/>
+            </intent-filter>
+        </receiver>
+
+        <!--        view-->
+        <activity android:name=".view.ViewActivity" />
+        <!--        view_fragment-->
+        <activity android:name=".view.fragment.FragmentActivity"/>
+        <!--        view_fragment-static-->
+        <activity android:name=".view.fragment.StaticFragmentActivity"/>
+        <!--        view_fragment-nor-->
+        <activity android:name=".view.fragment.NorFragmentActivity"/>
+
+
+        <!--        view_recyclerview-->
+        <activity android:name=".view.recyclerview.RecyclerViewActivity" />
+        <activity android:name=".view.recyclerview.MidBigRvActivity" />
+        <activity android:name=".view.recyclerview.FootRVActivity" />
+
+        <!--        view_camera-->
+        <activity android:name=".view.camera.CameraActivity" />
+
+
+        <!--        java-->
+        <activity android:name=".java.JavaActivity" />
+        <!--        java-base-->
+        <activity android:name=".java.base.JavaBaseActivity"/>
+        <!--        java-memory-->
+        <activity android:name=".java.memory.JavaMemoryActivity"/>
+        <!--        java-annotation-->
+        <activity android:name=".java.annotation.AnnotationActivity"/>
+        <!--        java-files-->
+        <activity android:name=".java.file.FilesOperateActivity"/>
+        <!--        java-reflect-->
+        <activity android:name=".java.reflect.ReflectActivity"/>
+        <!--        java-thread-->
+        <activity android:name=".java.thread.ThreadActivity"/>
+        <!--        java-stream-->
+        <activity android:name=".java.stream.StreamActivity"/>
+
+
+        <activity
+            android:name=".other.OtherActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".kotlin.KotlinActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

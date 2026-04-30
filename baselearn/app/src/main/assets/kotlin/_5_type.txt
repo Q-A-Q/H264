@@ -1,0 +1,117 @@
+****类型进阶****
+
+
+--类的构造器--
+
+    1.基本写法
+        a、例子：
+                class SimpleClass(var age:Int,name:String)
+                参数1加了var 全局可见，参数2只能在构造器内可见（init块）
+
+    2.init块
+        a、init块类似于主构造器的方法体
+                class SimpleClass(var age:Int,name:String){
+                    val name:String
+                    init{
+                         // 这里可以访问到构造器里面的所有内容
+                        this.name=name
+                    }
+                }
+
+      3.副构造器
+            副构造器一定会调用主构造器
+          a、例子
+                class SimpleClass(var age:Int,name:String){
+                    constructor(age:Int):this(age,"lucas")
+                }
+
+     4.多个构造器实例
+        class MyRecyclerView @JvmOverloads constructor(
+            context: Context,
+            attrs: AttributeSet? = null,
+            @AttrRes def: Int = -1
+        ) : RecyclerView(context, attrs, def)
+
+
+--类属性的延迟初始化--
+    原因：类的属性必须在构造时初始化，但是某些成员在类构造后才会初始化
+
+    1、初始化为null
+        private  val  tv：TextView？=null
+
+    2、lateinit：不建议使用
+
+    3、by lazy:首次访问的时候执行
+        private val tv by lazy{findViewByID(R.id.xxx)}
+
+--类成员的可见性--
+    public 公开
+    internal 模块内可见
+    protected 类内和子类可见  注意：只能修饰成员，方法
+    private 类内可见
+
+--内部类--
+    在一个类的内部定义了一个类，如果不申明就是默认的静态类，加了inner才是非静态类
+    inner class，非静态的会持有外部引用，容易内存泄漏
+
+1、例子：
+    class SimpleClass{
+        class StaticClass{}  //默认是静态的
+        inner class InnerClass{}  //有inner声明 就是非静态了
+    }
+
+2、内部类能访问外部类的所有成员方法，外部类访问内部类需要创建实例
+
+3、匿名内部类:容易内存泄漏
+    object:Runnable{
+        override fun run(){
+        }
+    }
+
+--单例--
+
+1、定义
+    object SimpleObject{}
+
+2、静态成员 @JvmStatic
+        只能在object类或者伴生对象companion object中使用
+        作用于属性时，会把 get / set方法变成静态的
+        作用于方法时，会把该方法变成静态的
+
+3、@JvmField 到处都可以用
+        JvmField 是针对kotlin 字段来说的，有两重意思：
+            消除了变量的getter与setter方法
+            把变量用 public 暴露出来
+
+4、object构造器
+        可以用很多init{}
+
+--代理--
+
+1、接口代理
+    例子：
+        interface IApi {
+            fun a()
+            fun b()
+            fun c()
+        }
+
+        class ApiWrapper(val api:IApi):IApi{
+            override fun a(){api.a()}
+            ...
+        }
+
+        //使用接口代理
+        class ApiWrapper(private val api:IApi):IApi by api{
+        //这里就不用实现全部的方法了
+            override fun a() {
+                api.a()
+            }
+        }
+
+
+
+
+
+
+

@@ -1,0 +1,80 @@
+--字符流 Reader/Writer--
+1、Reader:输入字符流抽象基类
+
+//Reader的重要方法
+//都是将内容以字符（char）的形式读取到输入流中。
+int read()
+int read(char[] b)
+int read(char[] b , int off ,int len)
+
+2、Writer：输出字符流抽象基类
+
+void write(char[] b)
+void write(char[] b, int off, int len)
+void write(int b)
+
+void write(String str)
+void write(String str, int off, int len)
+Writer append(char c)
+Writer append(CharSequence csq)
+Writer append(CharSequence csq, int start, int end)
+
+3、FileReader/FileWriter
+
+* FileReader
+    * FileReader常用构造方法
+public FileReader(String fileName)
+public FileReader(File file)
+    * 重要方法
+
+//都是继承自Reader的方法
+int read()
+int read(char[] b)
+int read(char[] b , int off ,int len)
+
+* FileWriter
+    * FileWriter常用构造方法
+public FileWriter(String fileName)
+public FileWriter(String fileName, boolean append) //boolean append是否在原有基础上继续写
+public FileWriter(File file)
+public FileWriter(File file, boolean append)//boolean append是否在原有基础上继续写
+    * 重要方法
+//都是继承自Writer
+void write(char[] b)
+void write(char[] b, int off, int len)
+void write(int b)
+
+
+void write(String str)
+void write(String str, int off, int len)
+Writer append(char c)
+Writer append(CharSequence csq)
+Writer append(CharSequence csq, int start, int end)
+
+4、处理流：BufferedReader/BufferedWriter(需要inflush才能及时读取到数据 )
+
+       读取字符时会一次读取若干字符到缓冲区，然后逐个返回给程序，降低读取文件的次数。
+*         BufferedReader
+    * 读取字符时会一次读取若干字符到缓冲区，然后逐个返回给程序，降低读取文件的次数。
+    * 常用构造方法
+public BufferedReader(Reader in)
+    * 重要方法
+public int read()
+public int read(char cbuf[], int off, int len)
+String readLine(boolean ignoreLF)
+public String readLine()
+
+*         BurreredWriter
+    * 写出字符时先写到缓冲区，缓冲区写满再写到文件，降低写文件的次数，提高效率。
+    * 常用构造方法
+public BufferedWriter(Writer out)
+    * 重要方法
+public void write(int c) 
+public void write(char cbuf[], int off, int len)
+public void write(String s, int off, int len)
+public void newLine() //可输入一个跨平台的换行符
+public void flush() 
+public void close()
+
+
+
